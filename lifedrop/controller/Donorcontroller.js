@@ -104,25 +104,17 @@ const Donorcontroller = {
     },
 
     search: async (req, res) => {
-        try {
-
-            const { bloodgroup, location } = req.query;
-
-            const result = await Donor.find({
-                bloodgroup: bloodgroup,
-                location: location,
-                available: true
-            });
-
-            res.status(200).json({
-                message: "Available donors",
-                data: result
-            });
-
-        } catch (err) {
-          console.log(err)
-        }
+    try {
+        const { bloodgroup } = req.query;
+        const result = await Donor.find({ bloodgroup: bloodgroup });
+        res.status(200).json({
+            message: "Available donors",
+            data: result
+        });
+    } catch (err) {
+      console.log(err)
     }
+}
 
 };
 
