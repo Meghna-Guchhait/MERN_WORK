@@ -1,15 +1,14 @@
-const mongoose= require('mongoose');
+const mongoose = require('mongoose');
+require('dotenv').config();
 
-const main= async ()=>{
-    // await mongoose.connect('mongodb://127.0.0.1:27017/mern');
-    await mongoose.connect('mongodb+srv://guchhaitmeghna_db_user:meghna1234@cluster0.jqbhzh7.mongodb.net/meghnadb');
+const main = async () => {
+    await mongoose.connect(process.env.MONGO_URI);
 }
 
-
 main().then(
-    ()=>{ console.log("mongodb atlas connected success...!") }
+    () => console.log("Mongodb atlas connected success...!")
 ).catch(
-    (err)=>{ console.log(err); }
+    (err) => console.log(err)
 )
 
-module.exports=mongoose;
+module.exports = mongoose;
