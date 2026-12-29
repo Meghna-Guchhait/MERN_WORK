@@ -2,22 +2,20 @@ const express = require('express')
 const cors = require('cors');
 require('./database/dbconnect');
 const donorrouter = require('./router/donorroute');
-// const bloodbankrouter=require('./router/bloodbankroute');
-// const requestrouter=require('./router/requestroute')
+const bloodbankrouter=require('./router/bloodbankroute');
+const requestrouter=require('./router/requestroute')
 
 const app = express(); 
 
-// 1. CORS sobar age
 app.use(cors());
 
-// 2. tarpor json
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// 3. tarpor router
+
 app.use("/blooddonor", donorrouter);
-// app.use("/bank",bloodbankrouter);
-// app.use("/bloodrequest",requestrouter);
+app.use("/bank",bloodbankrouter);
+app.use("/bloodrequest",requestrouter);
 
 app.use('/public', express.static('public'));
 
